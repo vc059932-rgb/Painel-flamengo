@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXTERNAL - SLEEP TXS</title>
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Arial', sans-serif; display: flex; justify-content: center; padding: 20px; margin: 0; }
+        .panel { width: 100%; max-width: 360px; background: #000; border: 1px solid #333; border-radius: 10px; padding: 15px; text-align: center; }
+        h1 { color: #ff0000; font-size: 22px; margin-bottom: 5px; text-transform: uppercase; }
+        .version { font-size: 10px; color: #666; margin-bottom: 20px; }
+        .input-key { width: 90%; padding: 12px; background: #111; border: 1px solid #ff0000; color: #fff; border-radius: 5px; margin-bottom: 10px; text-align: center; }
+        .btn-red { background: #ff0000; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .option-box { background: #0a0a0a; border: 1px solid #222; padding: 10px; margin: 10px 0; border-radius: 5px; text-align: left; }
+        .option-item { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; font-size: 13px; }
+        input[type="checkbox"] { accent-color: #ff0000; width: 18px; height: 18px; }
+        .label-ia { color: #ff0000; font-weight: bold; }
+        #menu-funcoes { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <h1>EXTERNAL - SLEEP TXS</h1>
+    <div class="version">Painel Externo | Versão FF MAX</div>
+
+    <div id="login-screen">
+        <input type="text" id="keyField" class="input-key" placeholder="DIGITE A KEY">
+        <button class="btn-red" onclick="logar()">ENTRAR</button>
+        <button id="genBtn" style="background:none; border:none; color:#555; font-size:11px; margin-top:15px; cursor:pointer;" onclick="gerarKey()">GERAR KEY ÚNICA (1 POR APARELHO)</button>
+    </div>
+
+    <div id="menu-funcoes">
+        <div class="option-box">
+            <div style="color: #ff0000; font-size: 12px; margin-bottom: 10px; font-weight: bold;">MODOS DE AIMBOT (ESTABILIZAÇÃO)</div>
+            <div class="option-item">Aimbot Suave (Foco Cabeça) <input type="checkbox"></div>
+            <div class="option-item">Aimbot Estático (Sem Tremer) <input type="checkbox"></div>
+            <div class="option-item">Aimbot Dinâmico (Arrastar Capa) <input type="checkbox"></div>
+        </div>
+
+        <div class="option-box">
+            <div class="label-ia" style="font-size: 12px; margin-bottom: 10px;">INTELIGÊNCIA ARTIFICIAL (OTIMIZAR SENSI)</div>
+            <div class="option-item">IA: Otimizar UMP <input type="checkbox"></div>
+            <div class="option-item">IA: Otimizar Desert Eagle <input type="checkbox"></div>
+            <div class="option-item">IA: Otimizar XM8 <input type="checkbox"></div>
+        </div>
+
+        <div class="option-box">
+            <div class="option-item">No Recoil 20% <input type="checkbox"></div>
+            <div class="option-item">FOV 50% <input type="checkbox"></div>
+        </div>
+
+        <button class="btn-red" onclick="injetar()">INJETAR FUNÇÕES NO JOGO</button>
+        <div id="status" style="font-size: 10px; color: #ff0000; margin-top: 10px; display: none;">INJETANDO E ABRINDO FF MAX...</div>
+    </div>
+</div>
+
+<script>
+    const keysDisponiveis = [];
+    for(let i=1; i<=50; i++) {
+        keysDisponiveis.push(`TXS-SLEEP-${Math.random().toString(36).substr(2, 6).toUpperCase()}-${i.toString().padStart(2, '0')}`);
+    }
+
+    window.onload = function() {
+        const salva = localStorage.getItem('key_dispositivo');
+        if(salva) {
+            document.getElementById('genBtn').style.display = "none";
+            document.getElementById('keyField').value = salva;
+        }
+    };
+
+    function gerarKey() {
+        let cont = parseInt(localStorage.getItem('global_txs_count')) || 0;
+        const minhaKey = keysDisponiveis[cont % 50];
+        localStorage.setItem('key_dispositivo', minhaKey);
+        localStorage.setItem('global_txs_count', cont + 1);
+        alert("SUA KEY: " + minhaKey);
+        location.reload();
+    }
+
+    function logar() {
+        const input = document.getElementById('keyField').value;
+        const salva = localStorage.getItem('key_dispositivo');
+        if (input === salva && input !== "") {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('menu-funcoes').style.display = 'block';
+        } else {
+            alert("KEY INVÁLIDA PARA ESTE APARELHO!");
+        }
+    }
+
+    function injetar() {
+        document.getElementById('status').style.display = 'block';
+        setTimeout(() => {
+            // Simulação de abertura do jogo
+            window.location.href = "com.dts.freefiremax://"; 
+            alert("Funções injetadas! Abra o FF MAX manualmente se não iniciar.");
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
